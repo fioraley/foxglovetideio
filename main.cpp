@@ -35,20 +35,42 @@ void least_multiple() {
     (void)lcm;
 }
 
+void vector_reverse() {
+    std::vector<int> values;
+    values.push_back(1);
+    values.push_back(2);
+    values.push_back(3);
+    std::vector<int> rev;
+    for (std::size_t i = values.size(); i > 0; --i) rev.push_back(values[i - 1]);
+    (void)rev;
+}
+
+void text_contains() {
+    std::string text = "hidden harbor";
+    std::string part = "harbor";
+    bool found = false;
+    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0; j < part.size(); ++j) {
+            if (text[i + j] != part[j]) { match = false; break; }
+        }
+        if (match) { found = true; break; }
+    }
+    (void)found;
+}
+
 extern "C" int brisk_boulder();
-extern void noble_crescent();
-extern void silver_summit();
-extern void mellow_signal();
-extern void silver_grove();
+extern "C" void sable_spruce();
+extern "C" void amber_crescent();
 
 int main() {
     sum_range();
     digit_count();
     char_frequency();
     least_multiple();
-    noble_crescent();
-    silver_summit();
-    mellow_signal();
-    silver_grove();
+    vector_reverse();
+    text_contains();
+    sable_spruce();
+    amber_crescent();
     return brisk_boulder();
 }
